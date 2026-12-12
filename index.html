@@ -203,7 +203,7 @@ footer small{display:flex;justify-content:space-between;gap:12px;font-size:10px;
 <!-- LOADER -->
 <div class="loader" id="loader">
   <div class="stage">
-    <div class="mark"><img src="assets/logo.png" alt=""><span class="lbl" id="lbl">LOADING FRAMES</span></div>
+    <div class="mark"><img src="assets/logo.png" alt=""><span class="lbl" id="lbl">LOADING FRAMES!!!</span></div>
     <div class="meta"><span>Viraj Films</span><b id="pct">[0%]</b></div>
     <div class="bar"><i id="bar"></i></div>
   </div>
@@ -398,10 +398,13 @@ function scramble(el){
 $$('[data-scramble]').forEach(el=>(el.closest('a,button')||el).addEventListener('mouseenter',()=>scramble(el)));
 
 /* ---------- LOADER (Velour) ---------- */
+// full pixel width of the typed label (letter-spacing + padding included), so the last letters are never clipped
+let lblFull=100;const measureLbl=()=>{const l=$('#lbl'),m=l.cloneNode(true);m.removeAttribute('id');m.style.cssText='position:absolute;visibility:hidden;width:max-content;opacity:1';l.parentNode.appendChild(m);lblFull=m.getBoundingClientRect().width;m.remove()};
+measureLbl();document.fonts.ready.then(measureLbl);
 const p={v:0};
 gsap.to(p,{v:100,duration:2.4,ease:'power1.inOut',onUpdate(){
   $('#pct').textContent='['+Math.round(p.v)+'%]'; $('#bar').style.transform='scaleX('+p.v/100+')';
-  $('#lbl').style.width=Math.floor(p.v/100*14)+'ch'; $('#lbl').style.opacity=p.v>0?1:0;
+  $('#lbl').style.width=p.v>=100?'max-content':(lblFull*Math.floor(p.v/100*17)/17)+'px'; $('#lbl').style.opacity=p.v>0?1:0;
 },onComplete:intro});
 $('#lbl').style.opacity=0;
 function intro(){
