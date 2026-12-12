@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Viraj Films — Capturing Moments, Creating Memories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400..900&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0a0a0a;--cream:#f1ece2;--hot:#8b5cf6;--disp:'Zalando Sans Expanded','Arial Black',sans-serif;--mono:'JetBrains Mono',monospace;--pad:clamp(20px,3vw,48px)}
+:root{--ink:#1b1f22;--cream:#ddd0bf;--hot:#b79c7d;--on:#1b1f22;--disp:'Zalando Sans Expanded','Arial Black',sans-serif;--mono:'JetBrains Mono',monospace;--pad:clamp(20px,3vw,48px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink)}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -23,20 +23,20 @@ img{display:block;max-width:100%}
 @keyframes grain{0%{background-position:0 0}25%{background-position:37px -23px}50%{background-position:-19px 41px}75%{background-position:53px 17px}}
 
 /* loader (Velour) */
-.loader{position:fixed;inset:0;z-index:10000;background:#050505;display:grid;place-items:center;clip-path:inset(0)}
+.loader{position:fixed;inset:0;z-index:10000;background:var(--ink);display:grid;place-items:center;clip-path:inset(0)}
 .loader .stage{width:min(300px,80vw);display:flex;flex-direction:column;align-items:center;gap:18px}
 .loader .mark{display:flex;align-items:center;gap:16px;width:100%}
 .loader .mark img{width:44px}
 .loader .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;width:0;border-left:1px solid var(--cream);border-right:1px solid var(--cream);padding:0 6px}
 .loader .meta{width:100%;display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase}
 .loader .meta b{color:var(--hot);font-weight:400}
-.loader .bar{width:100%;height:1px;background:#f1ece244}.loader .bar i{display:block;height:100%;background:var(--cream);transform:scaleX(0);transform-origin:0}
+.loader .bar{width:100%;height:1px;background:color-mix(in srgb,var(--cream) 27%,transparent)}.loader .bar i{display:block;height:100%;background:var(--cream);transform:scaleX(0);transform-origin:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* header + menu button */
 header{position:fixed;top:0;left:0;right:0;z-index:700;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);mix-blend-mode:difference;pointer-events:none}
 header>*{pointer-events:auto}
-.logo img{height:54px}
+.logo img{height:44px}
 .menu-btn{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.04em;position:relative;z-index:700;mix-blend-mode:difference;color:#fff}
 .menu-btn .bars{width:30px;height:9px;position:relative}
 .menu-btn .bars:before,.menu-btn .bars:after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .5s cubic-bezier(.7,0,.2,1)}
@@ -45,7 +45,7 @@ header>*{pointer-events:auto}
 
 /* menu overlay (Cinetic) */
 .menu{position:fixed;inset:0;z-index:600;background:#000;visibility:hidden;opacity:0;overflow:hidden}
-.scene{--pw:clamp(150px,15vw,270px);--ph:clamp(230px,40vh,420px);--R:calc(var(--pw)*1.95);position:absolute;inset:0;perspective:760px;perspective-origin:50% 45%}
+.scene{--pw:26vw;--ph:30vh;--R:calc(var(--pw)*1.95);position:absolute;inset:0;perspective:640px;perspective-origin:50% 45%}
 .rotor{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d}
 .tilt{position:absolute;transform-style:preserve-3d;transform:translateZ(calc(var(--R)*.62)) rotateX(-12deg)}
 .spin{position:absolute;transform-style:preserve-3d}
@@ -54,87 +54,124 @@ header>*{pointer-events:auto}
 .panel img{width:100%;height:100%;object-fit:cover}
 .scene.focus .panel:not(.on){opacity:.12;filter:grayscale(1)}
 .menu nav{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;z-index:3;text-align:center;pointer-events:none}
-.menu nav a{pointer-events:auto;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(22px,3.6vw,52px);line-height:1.15;transition:opacity .35s;text-shadow:0 0 30px #000,0 0 12px #000}
+.menu nav a{pointer-events:auto;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(28px,9vw,44px);line-height:1.15;transition:opacity .35s;text-shadow:0 0 30px #000,0 0 12px #000}
 .menu nav:hover a:not(:hover){opacity:.22}
-.menu .sub{position:absolute;bottom:var(--pad);left:0;right:0;z-index:3;display:flex;justify-content:center;gap:28px;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.menu .sub{position:absolute;bottom:max(var(--pad),env(safe-area-inset-bottom));left:0;right:0;z-index:3;display:flex;justify-content:center;gap:28px;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
 .menu-logo{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none;opacity:0}
 .menu-logo img{width:clamp(90px,12vw,170px)}
 
 /* page wipe (Opraah / Cinetic) */
 .wipe{position:fixed;inset:0;z-index:9500;background:var(--hot);display:grid;place-items:center;clip-path:inset(100% 0 0 0);pointer-events:none}
-.wipe img{width:110px;opacity:0}
+.wipe img{width:110px;opacity:0;filter:brightness(0)}
+
+/* ===== sections: mobile first, desktop enhancements at min-width:761px ===== */
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:120px var(--pad) 90px}
-.hero h1{position:relative;z-index:2;text-align:center;font-size:clamp(34px,7.4vw,128px)}
-.hero .card{position:absolute;overflow:hidden;z-index:1;will-change:transform}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:120px var(--pad) 90px}
+.hero h1{position:relative;z-index:2;text-align:center;font-size:11vw}
+.hero .card{position:absolute;overflow:hidden;z-index:1;will-change:transform;display:none}
 .hero .card img{width:100%;height:100%;object-fit:cover}
-.c1{left:3%;top:20%;width:15vw;aspect-ratio:3/4}.c2{left:20%;bottom:17%;width:11vw;aspect-ratio:3/4}
-.c3{right:4%;top:16%;width:13vw;aspect-ratio:2/3}.c4{right:19%;bottom:16%;width:14vw;aspect-ratio:3/2}.c5{left:41%;top:4%;width:10vw;aspect-ratio:1}
-.hero .foot{position:absolute;left:var(--pad);right:var(--pad);bottom:26px;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:end;gap:20px;font-size:11px;text-transform:uppercase;border-top:1px solid #f1ece233;padding-top:14px;z-index:3}
-.hero .foot p{text-align:center;text-transform:none;font-size:12px;max-width:44ch;margin:auto}
+.hero .c1,.hero .c3{display:block}
+.c1{left:5%;top:15%;width:30vw;aspect-ratio:3/4}.c3{right:5%;top:19%;width:26vw;aspect-ratio:2/3}
+.hero .foot{position:absolute;left:var(--pad);right:var(--pad);bottom:20px;display:grid;grid-template-columns:1fr;gap:10px;font-size:11px;text-transform:uppercase;border-top:1px solid color-mix(in srgb,var(--cream) 20%,transparent);padding-top:14px;z-index:3}
+.hero .foot p{text-transform:none;font-size:12px;max-width:44ch}
 .hero .foot a{justify-self:end}
 
 /* manifesto (Cinetic flip) */
-.manifesto{padding:22vh var(--pad);text-align:center}
-.manifesto .ln{display:flex;justify-content:center;flex-wrap:nowrap;white-space:nowrap}
-.manifesto .disp{font-size:clamp(18px,3.1vw,50px);line-height:1.18}
+.manifesto{padding:18vh var(--pad);text-align:center}
+.manifesto .ln{display:flex;justify-content:center;flex-wrap:wrap}
+.manifesto .disp{font-size:17px;line-height:1.25}
 .manifesto .disp span.w{display:inline-block;padding:0 .14em}
 
-/* selected work (horizontal) */
-.work{background:var(--cream);color:var(--ink);height:100vh;position:relative;overflow:hidden}
-.work .head{position:absolute;left:var(--pad);top:calc(var(--pad) + 50px);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;z-index:2}
-.work h2{font-size:clamp(40px,5.6vw,100px)}
+/* selected work: native swipe on phones, pinned horizontal scroll on desktop */
+.work{background:var(--cream);color:var(--ink);position:relative;padding:calc(var(--pad) + 70px) 0 calc(var(--pad) + 10px)}
+.work .head{padding:0 var(--pad);margin-bottom:22px;display:flex;flex-direction:column;gap:12px}
+.work h2{font-size:clamp(40px,13vw,80px)}
 .work .head p{max-width:30ch;font-size:12px}
-.track{display:flex;gap:clamp(14px,1.6vw,28px);align-items:flex-end;position:absolute;left:var(--pad);bottom:var(--pad);height:max(220px,calc(100vh - 2*var(--pad) - 11.4vw - 80px));will-change:transform}
-.item{height:100%;display:flex;flex-direction:column;gap:10px;flex:none}
-.item .im{flex:none;height:calc(100% - 34px);overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,var(--cream))}
+.track{display:flex;gap:12px;padding:0 var(--pad) 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.item{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.item .im{height:min(56vh,420px);height:min(56svh,420px);max-width:84vw;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,var(--cream))}
 .item img{height:100%;width:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.item:hover img{transform:scale(1.04)}
-.item .cap{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;font-size:11px;text-transform:uppercase;white-space:nowrap}
+.item .cap{width:0;min-width:100%;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);padding-top:8px;font-size:10px;text-transform:uppercase}
 
-/* services (Velour hover preview) */
-.services{padding:16vh var(--pad) 14vh;background:#1b1b1b}
-.kicker{display:flex;justify-content:space-between;border-bottom:1px solid #f1ece255;padding-bottom:12px;margin-bottom:6vh;font-size:11px;text-transform:uppercase}
+/* services (Velour hover preview on desktop, stacked list on phones) */
+.services{padding:12vh var(--pad) 10vh;background:color-mix(in srgb,var(--ink) 90%,var(--cream))}
+.kicker{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid color-mix(in srgb,var(--cream) 33%,transparent);padding-bottom:12px;margin-bottom:5vh;font-size:11px;text-transform:uppercase}
 .services ol{list-style:none}
-.srv{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #f1ece255;padding:.12em 0 .08em;cursor:pointer;transition:color .25s}
-.srv .disp{font-size:clamp(26px,5vw,84px);font-weight:700;white-space:nowrap;line-height:1.1;padding-bottom:.06em}
-.srv .d{flex:none}
-.srv .d{display:flex;gap:30px;font-size:11px;text-transform:uppercase;max-width:44ch;padding-bottom:1.2em}
-.srv:hover{color:var(--hot)}
-.preview{position:fixed;left:0;top:0;width:clamp(160px,18vw,300px);aspect-ratio:4/5;z-index:400;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85)}
+.srv{display:flex;flex-direction:column;align-items:flex-start;border-bottom:1px solid color-mix(in srgb,var(--cream) 33%,transparent);padding:.5em 0 .2em;cursor:pointer;transition:color .25s}
+.srv .disp{font-size:clamp(22px,6.6vw,44px);font-weight:700;white-space:nowrap;line-height:1.1;padding-bottom:.06em}
+.srv .d{display:flex;gap:16px;font-size:11px;text-transform:uppercase;padding:2px 0 14px}
+.preview{display:none;position:fixed;left:0;top:0;width:clamp(160px,18vw,300px);aspect-ratio:4/5;z-index:400;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85)}
 .preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(10px);transform:scale(1.1);transition:opacity .3s,filter .45s,transform .6s}
 .preview img.on{opacity:1;filter:blur(0);transform:scale(1)}
 
-/* about (Opraah pinned split) */
-.about{height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
-.about .l{background:#efe9ff;display:flex;align-items:flex-end;justify-content:center}
-.about .l img{height:88%;width:auto;object-fit:cover;object-position:top;mix-blend-mode:multiply}
-.about .r{background:var(--hot);color:#fff;position:relative}
-.about .st{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;font-family:var(--disp);font-weight:800;font-size:clamp(26px,3.6vw,60px);line-height:1.08;letter-spacing:-.03em}
+/* about (Opraah pinned split: stacked on phones) */
+.about{height:100vh;height:100svh;display:grid;grid-template-columns:1fr;grid-template-rows:40% 60%;position:relative;overflow:hidden}
+.about .l{background:color-mix(in srgb,var(--hot) 16%,var(--cream));display:flex;align-items:flex-end;justify-content:center}
+.about .l img{height:100%;width:auto;object-fit:cover;object-position:top;mix-blend-mode:multiply}
+.about .r{background:var(--hot);color:var(--on);position:relative}
+.about .st{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;font-family:var(--disp);font-weight:800;font-size:clamp(22px,7vw,40px);line-height:1.1;letter-spacing:-.03em}
 
 /* join the movement */
-.join{padding:26vh var(--pad) 18vh;text-align:center}
-.join h2{font-size:clamp(20px,4.8vw,90px)}
+.join{padding:20vh var(--pad) 14vh;text-align:center}
+.join h2{font-size:clamp(20px,5.2vw,90px)}
 .join .row{display:flex;justify-content:center;gap:.28em;white-space:nowrap}
 .pill{display:inline-flex;align-items:center;gap:14px;margin-top:6vh;font-size:13px;letter-spacing:.04em}
 .pill i{display:inline-grid;place-items:center;width:44px;height:20px;border:1px solid currentColor;border-radius:20px;font-style:normal;transition:background .3s,color .3s}
-.pill:hover i{background:var(--cream);color:var(--ink)}
 
 /* footer */
-footer{background:var(--hot);color:var(--ink);padding:var(--pad);min-height:70vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-footer .top{display:flex;justify-content:space-between;gap:20px}
-footer .top h3{font-size:clamp(30px,5vw,80px)}
-footer .links{display:flex;gap:28px;font-size:12px;text-transform:uppercase}
+footer{background:var(--hot);color:var(--on);padding:var(--pad);min-height:60vh;display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden}
+footer .top{display:flex;flex-direction:column;gap:24px}
+footer .top h3{font-size:clamp(30px,9vw,80px)}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:12px;text-transform:uppercase}
 footer .big{font-family:var(--disp);font-weight:900;text-transform:lowercase;font-size:21.5vw;line-height:.8;letter-spacing:-.04em;margin:0 -.04em -.06em;white-space:nowrap}
-footer small{display:flex;justify-content:space-between;font-size:11px;margin-bottom:2vw}
+footer small{display:flex;justify-content:space-between;gap:12px;font-size:10px;margin-bottom:2vw}
 
-@media (max-width:760px){.hero .foot{grid-template-columns:1fr}.hero .foot p{text-align:left;margin:0}.srv .d{display:none}.about{grid-template-columns:1fr;grid-template-rows:40% 60%}.about .l img{height:100%}.c5{display:none}.work .head p{display:none}.manifesto .ln{white-space:normal;flex-wrap:wrap}.manifesto .disp{font-size:17px}
- footer .top{flex-direction:column}footer .links{flex-wrap:wrap;gap:12px 22px}
- .hero h1{font-size:11vw}
- .c1{left:5%;top:15%;width:30vw;aspect-ratio:3/4}.c3{right:5%;top:19%;width:26vw;aspect-ratio:2/3}
- .c2,.c4{display:none}
- .scene{--pw:26vw;--ph:30vh;perspective:640px}}
+/* hover effects only where a real pointer exists */
+@media (hover:hover){
+  .item:hover img{transform:scale(1.04)}
+  .srv:hover{color:var(--hot)}
+  .pill:hover i{background:var(--cream);color:var(--ink)}
+}
+
+/* ===== tablet / desktop ===== */
+@media (min-width:761px){
+  .logo img{height:44px}
+  .scene{--pw:clamp(150px,15vw,270px);--ph:clamp(230px,40vh,420px);perspective:760px}
+  .menu nav a{font-size:clamp(22px,3.6vw,52px)}
+  .hero h1{font-size:clamp(34px,7.4vw,128px)}
+  .hero .card{display:block}
+  .c1{left:3%;top:20%;width:15vw;aspect-ratio:3/4}.c2{left:20%;bottom:17%;width:11vw;aspect-ratio:3/4}
+  .c3{right:4%;top:16%;width:13vw;aspect-ratio:2/3}.c4{right:19%;bottom:16%;width:14vw;aspect-ratio:3/2}.c5{left:41%;top:4%;width:10vw;aspect-ratio:1}
+  .hero .foot{bottom:26px;grid-template-columns:1fr 2fr 1fr;align-items:end;gap:20px}
+  .hero .foot p{text-align:center;margin:auto}
+  .manifesto{padding:22vh var(--pad)}
+  .manifesto .ln{flex-wrap:nowrap;white-space:nowrap}
+  .manifesto .disp{font-size:clamp(18px,3.1vw,50px);line-height:1.18}
+  .work{height:100vh;padding:0;overflow:hidden}
+  .work .head{position:absolute;left:var(--pad);top:calc(var(--pad) + 50px);right:var(--pad);padding:0;margin:0;flex-direction:row;justify-content:space-between;align-items:flex-end;z-index:2}
+  .work h2{font-size:clamp(40px,5.6vw,100px)}
+  .track{position:absolute;left:var(--pad);bottom:var(--pad);padding:0;gap:clamp(14px,1.6vw,28px);align-items:flex-end;overflow:visible;scroll-snap-type:none;height:max(220px,calc(100vh - 2*var(--pad) - 11.4vw - 80px));will-change:transform}
+  .item{height:100%;scroll-snap-align:none}
+  .item .im{height:calc(100% - 34px);max-width:none}
+  .item .cap{font-size:11px;white-space:nowrap;gap:24px}
+  .services{padding:16vh var(--pad) 14vh}
+  .kicker{margin-bottom:6vh}
+  .srv{flex-direction:row;justify-content:space-between;align-items:flex-end;padding:.12em 0 .08em}
+  .srv .disp{font-size:clamp(26px,5vw,84px)}
+  .srv .d{flex:none;gap:30px;max-width:44ch;padding:0 0 1.2em}
+  .preview{display:block}
+  .about{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .about .l img{height:88%}
+  .about .st{font-size:clamp(26px,3.6vw,60px);line-height:1.08}
+  .join{padding:26vh var(--pad) 18vh}
+  footer{min-height:70vh}
+  footer .top{flex-direction:row;justify-content:space-between;gap:20px}
+  footer .top h3{font-size:clamp(30px,5vw,80px)}
+  footer .links{flex-wrap:nowrap;gap:28px}
+  footer small{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -159,18 +196,18 @@ footer small{display:flex;justify-content:space-between;font-size:11px;margin-bo
 <!-- MENU -->
 <div class="menu" id="menu">
   <div class="scene" id="scene"><div class="rotor" id="rotor"><div class="tilt"><div class="spin" id="spin">
-    <div class="panel" style="--i:0" data-i="0"><img src="assets/w1.jpg" alt=""></div>
-    <div class="panel" style="--i:1" data-i="1"><img src="assets/o1.jpg" alt=""></div>
-    <div class="panel" style="--i:2" data-i="2"><img src="assets/o4.jpg" alt=""></div>
-    <div class="panel" style="--i:3" data-i="3"><img src="assets/w5.jpg" alt=""></div>
-    <div class="panel" style="--i:4" data-i="4"><img src="assets/o7.jpg" alt=""></div>
-    <div class="panel" style="--i:5" data-i="5"><img src="assets/o6.jpg" alt=""></div>
-    <div class="panel" style="--i:6" data-i="6"><img src="assets/o2.jpg" alt=""></div>
-    <div class="panel" style="--i:7" data-i="7"><img src="assets/o8.jpg" alt=""></div>
-    <div class="panel" style="--i:8" data-i="8"><img src="assets/w3.jpg" alt=""></div>
-    <div class="panel" style="--i:9" data-i="9"><img src="assets/o5.jpg" alt=""></div>
-    <div class="panel" style="--i:10" data-i="10"><img src="assets/w2.jpg" alt=""></div>
-    <div class="panel" style="--i:11" data-i="11"><img src="assets/o3.jpg" alt=""></div>
+    <div class="panel" style="--i:0" data-i="0"><img src="assets/g/w1-800.webp" alt=""></div>
+    <div class="panel" style="--i:1" data-i="1"><img src="assets/g/o1-800.webp" alt=""></div>
+    <div class="panel" style="--i:2" data-i="2"><img src="assets/g/o4-800.webp" alt=""></div>
+    <div class="panel" style="--i:3" data-i="3"><img src="assets/g/w5-800.webp" alt=""></div>
+    <div class="panel" style="--i:4" data-i="4"><img src="assets/g/o7-800.webp" alt=""></div>
+    <div class="panel" style="--i:5" data-i="5"><img src="assets/g/o6-800.webp" alt=""></div>
+    <div class="panel" style="--i:6" data-i="6"><img src="assets/g/o2-800.webp" alt=""></div>
+    <div class="panel" style="--i:7" data-i="7"><img src="assets/g/o8-800.webp" alt=""></div>
+    <div class="panel" style="--i:8" data-i="8"><img src="assets/g/w3-800.webp" alt=""></div>
+    <div class="panel" style="--i:9" data-i="9"><img src="assets/g/o5-800.webp" alt=""></div>
+    <div class="panel" style="--i:10" data-i="10"><img src="assets/g/w2-800.webp" alt=""></div>
+    <div class="panel" style="--i:11" data-i="11"><img src="assets/g/o3-800.webp" alt=""></div>
   </div></div></div></div>
   <nav id="mnav">
     <a href="#work" data-set="0,2,6,9"><span data-scramble>Portfolio</span></a>
@@ -185,11 +222,11 @@ footer small{display:flex;justify-content:space-between;font-size:11px;margin-bo
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-  <div class="card c1"><img src="assets/w1.jpg" alt=""></div>
-  <div class="card c2"><img src="assets/o5.jpg" alt=""></div>
-  <div class="card c3"><img src="assets/w5.jpg" alt=""></div>
-  <div class="card c4"><img src="assets/o2.jpg" alt=""></div>
-  <div class="card c5"><img src="assets/o3.jpg" alt=""></div>
+  <div class="card c1"><img src="assets/g/w1-800.webp" alt=""></div>
+  <div class="card c2"><img src="assets/g/o5-800.webp" alt=""></div>
+  <div class="card c3"><img src="assets/g/w5-800.webp" alt=""></div>
+  <div class="card c4"><img src="assets/g/o2-800.webp" alt=""></div>
+  <div class="card c5"><img src="assets/g/o3-800.webp" alt=""></div>
   <h1 class="disp">
     <span class="mask"><span>Capturing</span></span>
     <span class="mask"><span>moments,</span></span>
@@ -217,22 +254,22 @@ footer small{display:flex;justify-content:space-between;font-size:11px;margin-bo
 <section class="work" id="work">
   <div class="head"><h2 class="disp">Selected<br>Work</h2><p>A selection of portraits, products, films and silhouettes.</p></div>
   <div class="track" id="track">
-    <div class="item"><div class="im" style="aspect-ratio:3/2"><img src="assets/o1.jpg" alt="Golden Hour Ride"></div><div class="cap"><span>01 Golden Hour Ride</span><span>Photography</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:2/3"><img src="assets/w1.jpg" alt="Male Portraits"></div><div class="cap"><span>02 Male Portraits</span><span>Portrait</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:4/3"><img src="assets/o4.jpg" alt="Lakhota, Monochrome"></div><div class="cap"><span>03 Lakhota, Monochrome</span><span>Architecture</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:2/3"><img src="assets/w5.jpg" alt="Female Portraits"></div><div class="cap"><span>04 Female Portraits</span><span>Portrait</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:3/2"><img src="assets/o2.jpg" alt="Flamingo Shore"></div><div class="cap"><span>05 Flamingo Shore</span><span>Wildlife</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:2/3"><img src="assets/o7.jpg" alt="Sunset Through Leaves"></div><div class="cap"><span>06 Sunset Through Leaves</span><span>Photography</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:4/5"><img src="assets/w6.jpg" alt="Industrial"></div><div class="cap"><span>07 Industrial</span><span>Photography</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:20/9"><img src="assets/o6.jpg" alt="Sun Through the Grid"></div><div class="cap"><span>08 Sun Through the Grid</span><span>Creative</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:2/3"><img src="assets/w4.jpg" alt="Product"></div><div class="cap"><span>09 Product</span><span>Product</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:3/4"><img src="assets/o3.jpg" alt="Flamingo Study"></div><div class="cap"><span>10 Flamingo Study</span><span>Wildlife</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:2/3"><img src="assets/w3.jpg" alt="Creative Side"></div><div class="cap"><span>11 Creative Side</span><span>Creative</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:3/4"><img src="assets/o5.jpg" alt="Crane &amp; Scaffold"></div><div class="cap"><span>12 Crane &amp; Scaffold</span><span>Monochrome</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:2/3"><img src="assets/w2.jpg" alt="Captivating Silhouettes"></div><div class="cap"><span>13 Captivating Silhouettes</span><span>Silhouette</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:2/3"><img src="assets/o8.jpg" alt="Gulls on a Wire"></div><div class="cap"><span>14 Gulls on a Wire</span><span>Street</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:2/3"><img src="assets/w7.jpg" alt="Monochrome Moments"></div><div class="cap"><span>15 Monochrome Moments</span><span>Monochrome</span></div></div>
-    <div class="item"><div class="im" style="aspect-ratio:3/4"><img src="assets/o9.jpg" alt="Street Pup"></div><div class="cap"><span>16 Street Pup</span><span>Street</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1600/1067"><img src="assets/g/o1-800.webp" srcset="assets/g/o1-480.webp 480w, assets/g/o1-800.webp 800w, assets/g/o1-1200.webp 1200w" sizes="(max-width:760px) 60vw, 38vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Golden Hour Ride"></div><div class="cap"><span>01 Golden Hour Ride</span><span>Photography</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1100/1650"><img src="assets/g/w1-800.webp" srcset="assets/g/w1-480.webp 480w, assets/g/w1-800.webp 800w, assets/g/w1-1100.webp 1100w" sizes="(max-width:760px) 60vw, 38vw" width="1100" height="1650" loading="lazy" decoding="async" alt="Male Portraits"></div><div class="cap"><span>02 Male Portraits</span><span>Portrait</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1600/1200"><img src="assets/g/o4-800.webp" srcset="assets/g/o4-480.webp 480w, assets/g/o4-800.webp 800w, assets/g/o4-1200.webp 1200w" sizes="(max-width:760px) 60vw, 38vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Lakhota, Monochrome"></div><div class="cap"><span>03 Lakhota, Monochrome</span><span>Architecture</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1100/1650"><img src="assets/g/w5-800.webp" srcset="assets/g/w5-480.webp 480w, assets/g/w5-800.webp 800w, assets/g/w5-1100.webp 1100w" sizes="(max-width:760px) 60vw, 38vw" width="1100" height="1650" loading="lazy" decoding="async" alt="Female Portraits"></div><div class="cap"><span>04 Female Portraits</span><span>Portrait</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1600/1067"><img src="assets/g/o2-800.webp" srcset="assets/g/o2-480.webp 480w, assets/g/o2-800.webp 800w, assets/g/o2-1200.webp 1200w" sizes="(max-width:760px) 60vw, 38vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Flamingo Shore"></div><div class="cap"><span>05 Flamingo Shore</span><span>Wildlife</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1067/1600"><img src="assets/g/o7-800.webp" srcset="assets/g/o7-480.webp 480w, assets/g/o7-800.webp 800w, assets/g/o7-1067.webp 1067w" sizes="(max-width:760px) 60vw, 38vw" width="1067" height="1600" loading="lazy" decoding="async" alt="Sunset Through Leaves"></div><div class="cap"><span>06 Sunset Through Leaves</span><span>Photography</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1100/1375"><img src="assets/g/w6-800.webp" srcset="assets/g/w6-480.webp 480w, assets/g/w6-800.webp 800w, assets/g/w6-1100.webp 1100w" sizes="(max-width:760px) 60vw, 38vw" width="1100" height="1375" loading="lazy" decoding="async" alt="Industrial"></div><div class="cap"><span>07 Industrial</span><span>Photography</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1600/720"><img src="assets/g/o6-800.webp" srcset="assets/g/o6-480.webp 480w, assets/g/o6-800.webp 800w, assets/g/o6-1200.webp 1200w" sizes="(max-width:760px) 60vw, 38vw" width="1600" height="720" loading="lazy" decoding="async" alt="Sun Through the Grid"></div><div class="cap"><span>08 Sun Through the Grid</span><span>Creative</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1100/1650"><img src="assets/g/w4-800.webp" srcset="assets/g/w4-480.webp 480w, assets/g/w4-800.webp 800w, assets/g/w4-1100.webp 1100w" sizes="(max-width:760px) 60vw, 38vw" width="1100" height="1650" loading="lazy" decoding="async" alt="Product"></div><div class="cap"><span>09 Product</span><span>Product</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1200/1600"><img src="assets/g/o3-800.webp" srcset="assets/g/o3-480.webp 480w, assets/g/o3-800.webp 800w, assets/g/o3-1200.webp 1200w" sizes="(max-width:760px) 60vw, 38vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Flamingo Study"></div><div class="cap"><span>10 Flamingo Study</span><span>Wildlife</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1100/1650"><img src="assets/g/w3-800.webp" srcset="assets/g/w3-480.webp 480w, assets/g/w3-800.webp 800w, assets/g/w3-1100.webp 1100w" sizes="(max-width:760px) 60vw, 38vw" width="1100" height="1650" loading="lazy" decoding="async" alt="Creative Side"></div><div class="cap"><span>11 Creative Side</span><span>Creative</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1200/1600"><img src="assets/g/o5-800.webp" srcset="assets/g/o5-480.webp 480w, assets/g/o5-800.webp 800w, assets/g/o5-1200.webp 1200w" sizes="(max-width:760px) 60vw, 38vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Crane &amp; Scaffold"></div><div class="cap"><span>12 Crane &amp; Scaffold</span><span>Monochrome</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1100/1650"><img src="assets/g/w2-800.webp" srcset="assets/g/w2-480.webp 480w, assets/g/w2-800.webp 800w, assets/g/w2-1100.webp 1100w" sizes="(max-width:760px) 60vw, 38vw" width="1100" height="1650" loading="lazy" decoding="async" alt="Captivating Silhouettes"></div><div class="cap"><span>13 Captivating Silhouettes</span><span>Silhouette</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1067/1600"><img src="assets/g/o8-800.webp" srcset="assets/g/o8-480.webp 480w, assets/g/o8-800.webp 800w, assets/g/o8-1067.webp 1067w" sizes="(max-width:760px) 60vw, 38vw" width="1067" height="1600" loading="lazy" decoding="async" alt="Gulls on a Wire"></div><div class="cap"><span>14 Gulls on a Wire</span><span>Street</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1100/1650"><img src="assets/g/w7-800.webp" srcset="assets/g/w7-480.webp 480w, assets/g/w7-800.webp 800w, assets/g/w7-1100.webp 1100w" sizes="(max-width:760px) 60vw, 38vw" width="1100" height="1650" loading="lazy" decoding="async" alt="Monochrome Moments"></div><div class="cap"><span>15 Monochrome Moments</span><span>Monochrome</span></div></div>
+    <div class="item"><div class="im" style="aspect-ratio:1200/1600"><img src="assets/g/o9-800.webp" srcset="assets/g/o9-480.webp 480w, assets/g/o9-800.webp 800w, assets/g/o9-1200.webp 1200w" sizes="(max-width:760px) 60vw, 38vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Street Pup"></div><div class="cap"><span>16 Street Pup</span><span>Street</span></div></div>
   </div>
 </section>
 
@@ -240,17 +277,17 @@ footer small{display:flex;justify-content:space-between;font-size:11px;margin-bo
 <section class="services" id="services">
   <div class="kicker"><span>What we do</span><span>Full service production</span></div>
   <ol>
-    <li class="srv" data-img="assets/o1.jpg"><span class="disp mask"><span>Videography</span></span><span class="d"><span>01</span><span>End-to-end video production shaped around the story.</span></span></li>
-    <li class="srv" data-img="assets/o7.jpg"><span class="disp mask"><span>Photography</span></span><span class="d"><span>02</span><span>Portrait, product and editorial imagery with cinematic intent.</span></span></li>
-    <li class="srv" data-img="assets/o6.jpg"><span class="disp mask"><span>Video Editing</span></span><span class="d"><span>03</span><span>Cuts, colour and motion graphics, finished in DaVinci Resolve.</span></span></li>
-    <li class="srv" data-img="assets/o8.jpg"><span class="disp mask"><span>Content Creation</span></span><span class="d"><span>04</span><span>Platform-native stories made for your brand.</span></span></li>
+    <li class="srv" data-img="assets/g/o1-800.webp"><span class="disp mask"><span>Videography</span></span><span class="d"><span>01</span><span>End-to-end video production shaped around the story.</span></span></li>
+    <li class="srv" data-img="assets/g/o7-800.webp"><span class="disp mask"><span>Photography</span></span><span class="d"><span>02</span><span>Portrait, product and editorial imagery with cinematic intent.</span></span></li>
+    <li class="srv" data-img="assets/g/o6-800.webp"><span class="disp mask"><span>Video Editing</span></span><span class="d"><span>03</span><span>Cuts, colour and motion graphics, finished in DaVinci Resolve.</span></span></li>
+    <li class="srv" data-img="assets/g/o8-800.webp"><span class="disp mask"><span>Content Creation</span></span><span class="d"><span>04</span><span>Platform-native stories made for your brand.</span></span></li>
   </ol>
 </section>
 <div class="preview" id="preview"></div>
 
 <!-- ABOUT (pinned split) -->
 <section class="about" id="about">
-  <div class="l"><img src="assets/w1.jpg" alt=""></div>
+  <div class="l"><img src="assets/g/w1-800.webp" alt=""></div>
   <div class="r" id="stm">
     <div class="st">Photographer. Cinematographer. Editor.</div>
     <div class="st">We tell stories that stay with you.</div>
@@ -330,9 +367,12 @@ gather($$('#mani .ln'),null,'top 85%','top 45%');
 $$('#joinH .row').forEach(r=>r.style.display='flex');
 
 /* ---------- Horizontal selected work ---------- */
-const track=$('#track');
-gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth+parseFloat(getComputedStyle(track).left)*2),ease:'none',
-  scrollTrigger:{trigger:'#work',pin:true,scrub:1,end:()=>'+='+(track.scrollWidth),invalidateOnRefresh:true}});
+const track=$('#track'), mm=gsap.matchMedia();
+mm.add('(min-width:761px)',()=>{
+  gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth+parseFloat(getComputedStyle(track).left)*2),ease:'none',
+    scrollTrigger:{trigger:'#work',pin:true,scrub:1,end:()=>'+='+(track.scrollWidth),invalidateOnRefresh:true}});
+});
+matchMedia('(min-width:761px)').addEventListener('change',()=>{ScrollTrigger.sort();ScrollTrigger.refresh()});
 
 /* ---------- Services hover image (Velour) ---------- */
 const pv=$('#preview'); const imgs={};
